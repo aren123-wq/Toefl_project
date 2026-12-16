@@ -916,31 +916,32 @@
       </form>
     </div>
   </div>
-
-  <!-- DRAWER: STUDENT SUBMISSIONS & TEACHER GRADING -->
-  <div id="submissionsDrawer" class="fixed inset-0 z-50 hidden pointer-events-none bg-slate-950/60 backdrop-blur-sm flex justify-end">
-    <div class="bg-white dark:bg-navy-900 w-full max-w-lg h-full p-6 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto">
-      <div class="space-y-4">
-        <div class="flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Homework Submissions</span>
-            <h3 id="drawerAssignmentTitle" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Assignment Title</h3>
-          </div>
-          <button type="button" id="closeDrawerBtn" onclick="window.closeSubmissionsDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 cursor-pointer">✕</button>
-        </div>
-
-        <div id="drawerSubmissionsList" class="space-y-4"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Non-intrusive Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 dark:bg-teal-600 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-    <span id="toastMessage">Saved!</span>
-  </div>
-
-  <!-- Immediate Global Navigation Fallback -->
+  <!-- Immediate Global Navigation & Auth Fallback -->
   <script>
+    window.setAuthMode = window.setAuthMode || function(mode) {
+      if (typeof window._setAuthMode === "function") {
+        window._setAuthMode(mode);
+        return;
+      }
+      var errEl = document.getElementById("authErrorMsg");
+      if (errEl) errEl.classList.add("hidden");
+      var loginForm = document.getElementById("studentLoginForm");
+      var signupForm = document.getElementById("studentSignupForm");
+      var adminForm = document.getElementById("adminLoginForm");
+      if (loginForm) loginForm.classList.toggle("hidden", mode !== "login");
+      if (signupForm) signupForm.classList.toggle("hidden", mode !== "signup");
+      if (adminForm) adminForm.classList.toggle("hidden", mode !== "admin");
+
+      var activeCls = "py-2 px-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition cursor-pointer";
+      var idleCls = "py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer";
+      var bLogin = document.getElementById("authModeLoginBtn");
+      var bSignup = document.getElementById("authModeSignupBtn");
+      var bAdmin = document.getElementById("authModeAdminBtn");
+      if (bLogin) bLogin.className = mode === "login" ? activeCls : idleCls;
+      if (bSignup) bSignup.className = mode === "signup" ? activeCls : idleCls;
+      if (bAdmin) bAdmin.className = mode === "admin" ? activeCls : idleCls;
+    };
+
     window.switchTab = function(tabName) {
       if (window._appReady && typeof window._switchMainTab === "function") {
         window._switchMainTab(tabName);
@@ -1342,7 +1343,7 @@
       showToast(role === "admin" ? "Signed in to Admin Account" : `Welcome, ${displayLabel}`);
     }
 
-    window.setAuthMode = (mode) => {
+    function setAuthModeImpl(mode) {
       const errEl = document.getElementById("authErrorMsg");
       if (errEl) errEl.classList.add("hidden");
       document.getElementById("studentLoginForm").classList.toggle("hidden", mode !== "login");
@@ -1354,7 +1355,10 @@
       document.getElementById("authModeLoginBtn").className = mode === "login" ? activeCls : idleCls;
       document.getElementById("authModeSignupBtn").className = mode === "signup" ? activeCls : idleCls;
       document.getElementById("authModeAdminBtn").className = mode === "admin" ? activeCls : idleCls;
-    };
+    }
+
+    window._setAuthMode = setAuthModeImpl;
+    window.setAuthMode = setAuthModeImpl;
 
     window.handleStudentLogin = (e) => {
       e.preventDefault();
@@ -1523,31 +1527,34 @@
       }
 
       if (isTeacher) {
-        sBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer";
-        tBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-teal-600 text-white shadow-sm flex items-center gap-1 cursor-pointer";
-        roleLabel.textContent = "Admin / Instructor Mode";
-        teacherActions.classList.remove("hidden");
-        teacherActions.classList.add("flex");
-        studentStats.classList.add("hidden");
-        teacherVocab.classList.remove("hidden");
+        if (sBtn) sBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer";
+        if (tBtn) tBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-teal-600 text-white shadow-sm flex items-center gap-1 cursor-pointer";
+        if (roleLabel) roleLabel.textContent = "Admin / Instructor Mode";
+        if (teacherActions) {
+          teacherActions.classList.remove("hidden");
+          teacherActions.classList.add("flex");
+        }
+        if (studentStats) studentStats.classList.add("hidden");
+        if (teacherVocab) teacherVocab.classList.remove("hidden");
         if (customStudyBtn) {
           customStudyBtn.classList.remove("hidden");
           customStudyBtn.classList.add("inline-flex");
         }
       } else {
-        sBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm cursor-pointer";
-        tBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer";
-        roleLabel.textContent = "Student Mode";
-        teacherActions.classList.add("hidden");
-        teacherActions.classList.remove("flex");
-        studentStats.classList.remove("hidden");
-        teacherVocab.classList.add("hidden");
+        if (sBtn) sBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm cursor-pointer";
+        if (tBtn) tBtn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer";
+        if (roleLabel) roleLabel.textContent = "Student Mode";
+        if (teacherActions) {
+          teacherActions.classList.add("hidden");
+          teacherActions.classList.remove("flex");
+        }
+        if (studentStats) studentStats.classList.remove("hidden");
+        if (teacherVocab) teacherVocab.classList.add("hidden");
         if (customStudyBtn) {
           customStudyBtn.classList.add("hidden");
           customStudyBtn.classList.remove("inline-flex");
         }
       }
-      renderAssignments();
       renderDedicatedHomework();
       renderTestBank();
       if (state.activeTab === "study") {
@@ -1583,6 +1590,30 @@
       const catSel = document.getElementById("postCategory");
       if (catSel) catSel.value = "Homework";
     };
+
+    function openPostModal(item = null) {
+      const modal = document.getElementById("postModal");
+      const form = document.getElementById("postAssignmentForm");
+      if (!modal || !form) return;
+      form.reset();
+      document.getElementById("editPostId").value = item ? item.id : "";
+      document.getElementById("postModalTitle").textContent = item ? "Edit Classwork or Homework" : "Post Classwork or Homework";
+      if (item) {
+        document.getElementById("postCategory").value = item.category || "Classwork";
+        document.getElementById("postTaskType").value = item.taskType || "General: Full Mock / Strategy";
+        document.getElementById("postTitle").value = item.title || "";
+        document.getElementById("postDueDate").value = item.dueDate || "";
+        document.getElementById("postTargetBand").value = item.targetBand || "All Bands (1.0 – 6.0)";
+        document.getElementById("postDescription").value = item.description || "";
+        document.getElementById("postResourceUrl").value = item.resourceUrl || "";
+      }
+      modal.classList.remove("hidden", "pointer-events-none");
+    }
+
+    function closePostModal() {
+      const modal = document.getElementById("postModal");
+      if (modal) modal.classList.add("hidden", "pointer-events-none");
+    }
 
     function renderDedicatedHomework() {
       const grid = document.getElementById("dedicatedHomeworkGrid");
@@ -2128,10 +2159,11 @@
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Academic Connectors & Precision Lexicon</span>
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Contextual Grammar & Vocabulary Check</h3>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-500">Item ${state.studyVocabQuizIdx + 1} of ${STUDY_VOCAB_QUIZ.length}</span>
-                <button type="button" onclick="window.nextStudyVocabQ()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-xs font-semibold cursor-pointer">Next Item →</button>
+            <div id="studyVocabFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        `;
+      }
+
       if (adminPanel) {
         const matchingTests = state.testBankItems.filter((t) => t.category === skill);
         if (matchingTests.length === 0) {
@@ -3078,7 +3110,6 @@
     }
 
     function renderAll() {
-      renderAssignments();
       renderDedicatedHomework();
       renderTestBank();
       renderStudyHub();
