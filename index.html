@@ -19,7 +19,7 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            navy: {
+            navy: { 
               800: '#132238',
               900: '#0b1526',
               950: '#070d18',
@@ -49,82 +49,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Opening Login / Create Account / Admin Gate -->
-  <div id="authGateScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-navy-950 to-teal-950 text-white flex items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full bg-white/95 dark:bg-navy-900/95 text-slate-900 dark:text-slate-100 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6 my-auto">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-teal-700 dark:from-teal-500 dark:to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-        </div>
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">TOEFL iBT 2026 Studio</span>
-          <h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">College After-Class Portal</h1>
-        </div>
-      </div>
-
-      <!-- Account Mode Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-navy-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-700">
-        <button type="button" id="authModeLoginBtn" onclick="window.setAuthMode('login')" class="py-2 px-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition cursor-pointer">
-          Student Login
-        </button>
-        <button type="button" id="authModeSignupBtn" onclick="window.setAuthMode('signup')" class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
-          Create Account
-        </button>
-        <button type="button" id="authModeAdminBtn" onclick="window.setAuthMode('admin')" class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
-          Admin Account
-        </button>
-      </div>
-
-      <!-- Student Login Form -->
-      <form id="studentLoginForm" onsubmit="window.handleStudentLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Name *</label>
-          <input id="loginStudentId" type="text" required placeholder="e.g., Alex Chen" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password *</label>
-          <input id="loginStudentPass" type="password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-md transition cursor-pointer">
-          Enter Student Portal
-        </button>
-      </form>
-
-      <!-- Create Student Account Form -->
-      <form id="studentSignupForm" onsubmit="window.handleStudentSignup(event)" class="hidden space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Name *</label>
-          <input id="signupStudentName" type="text" required placeholder="e.g., Elena Rostova" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password *</label>
-          <input id="signupStudentPass" type="password" required minlength="4" placeholder="At least 4 characters" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-700 text-white text-sm font-bold shadow-md transition cursor-pointer">
-          Create Account &amp; Continue
-        </button>
-      </form>
-
-      <!-- Admin Login Form (Password: toefl_ibt) -->
-      <form id="adminLoginForm" onsubmit="window.handleAdminLogin(event)" class="hidden space-y-4">
-        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200">
-          Admin access allows uploading homework, grading student work &amp; photos, and publishing categorized test screenshots or links to the Study Hub.
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Admin Password *</label>
-          <input id="adminPasswordInput" type="password" required placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-md transition cursor-pointer">
-          Sign In as Admin
-        </button>
-      </form>
-
-      <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 text-center"></p>
-    </div>
-  </div>
-
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -150,25 +74,20 @@
       <!-- Right Controls: Role Switcher + Theme Toggle -->
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <div id="studentNameWrapper" class="flex items-center bg-slate-100 dark:bg-navy-800 rounded-xl px-2.5 py-1.5 border border-slate-200 dark:border-slate-700">
-          <svg class="w-4 h-4 text-slate-400 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
           <input id="studentNameInput" type="text" placeholder="Your Name" class="bg-transparent text-xs sm:text-sm font-medium w-24 sm:w-32 focus:outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400" />
         </div>
 
         <div class="inline-flex rounded-xl bg-slate-100 dark:bg-navy-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Role Switcher">
-      <!-- Right Controls: Current Account + Sign Out + Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <div id="studentNameWrapper" class="flex items-center bg-slate-100 dark:bg-navy-800 rounded-xl px-2.5 py-1.5 border border-slate-200 dark:border-slate-700">
-          <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-          <span id="activeAccountBadge" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">Student</span>
+          <button type="button" id="roleStudentBtn" onclick="window.setRole('student')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm cursor-pointer">
+            Student
+          </button>
+          <button type="button" id="roleTeacherBtn" onclick="window.setRole('teacher')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer">
+            Teacher Mode
+          </button>
         </div>
-
-        <button type="button" id="signOutBtn" onclick="window.handleLogout()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">
-          Switch Account
-        </button>
 
         <button type="button" id="themeToggleBtn" onclick="window.toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
           <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -191,15 +110,9 @@
       </button>
       <button type="button" data-tab="homework" onclick="window.switchTab('homework')" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>Homework</span>
-      </button>
-      <button type="button" data-tab="testbank" onclick="window.switchTab('testbank')" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span>Test Screenshots &amp; Links</span>
+        <span>About TOEFL 2026</span>
       </button>
       <button type="button" data-tab="study" onclick="window.switchTab('study')" class="nav-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 cursor-pointer">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -433,134 +346,241 @@
         </button>
       </div>
 
-      <div id="studyWorkspaceContainer" class="space-y-6"></div>
-      <div id="adminStudyItemsPanel" class="space-y-3"></div>
-      <div id="customStudyMaterialsSection" class="space-y-3"></div>
+      <div id="studyWorkspaceContainer"></div>
+      <div id="customStudyMaterialsSection"></div>
     </section>
 
     <!-- TAB 3: 2026 BAND CALCULATOR -->
     <section id="tab-calculator" class="tab-panel hidden fade-in space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">January 2026 ETS Scale</span>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">TOEFL iBT 1.0–6.0 Band Calculator</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Adjust your 4 section bands (in 0.5 increments) to calculate your rounded overall band, CEFR level, and 0–120 transitional score.</p>
-          </div>
-
-          <div class="space-y-5">
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="flex justify-between items-center mb-2">
-                <label for="calcReading" class="text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                  <span>Reading (Adaptive)</span>
-                </label>
-                <span id="valReading" class="text-base font-bold text-teal-700 dark:text-teal-400">5.0</span>
-              </div>
-              <input id="calcReading" type="range" min="1.0" max="6.0" step="0.5" value="5.0" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>1.0 (A1)</span><span>3.0 (B1)</span><span>4.5 (B2)</span><span>6.0 (C2)</span>
-              </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">1.0 – 6.0 Band Scale</span>
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">2026 TOEFL Band Calculator</h2>
             </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="flex justify-between items-center mb-2">
-                <label for="calcListening" class="text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-                  <span>Listening (Adaptive)</span>
-                </label>
-                <span id="valListening" class="text-base font-bold text-teal-700 dark:text-teal-400">5.0</span>
-              </div>
-              <input id="calcListening" type="range" min="1.0" max="6.0" step="0.5" value="5.0" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>1.0 (A1)</span><span>3.0 (B1)</span><span>4.5 (B2)</span><span>6.0 (C2)</span>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="flex justify-between items-center mb-2">
-                <label for="calcSpeaking" class="text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                  <span>Speaking (Listen &amp; Repeat / Interview)</span>
-                </label>
-                <span id="valSpeaking" class="text-base font-bold text-teal-700 dark:text-teal-400">4.5</span>
-              </div>
-              <input id="calcSpeaking" type="range" min="1.0" max="6.0" step="0.5" value="4.5" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>1.0 (A1)</span><span>3.0 (B1)</span><span>4.5 (B2)</span><span>6.0 (C2)</span>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="flex justify-between items-center mb-2">
-                <label for="calcWriting" class="text-sm font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-                  <span>Writing (Sentence / Email / Discussion)</span>
-                </label>
-                <span id="valWriting" class="text-base font-bold text-teal-700 dark:text-teal-400">4.5</span>
-              </div>
-              <input id="calcWriting" type="range" min="1.0" max="6.0" step="0.5" value="4.5" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>1.0 (A1)</span><span>3.0 (B1)</span><span>4.5 (B2)</span><span>6.0 (C2)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div class="flex items-center gap-2">
-              <label for="targetBandSelect" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Goal Band:</label>
-              <select id="targetBandSelect" onchange="window.updateCalculator()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-                <option value="4.0">4.0 (B2 Threshold)</option>
-                <option value="4.5">4.5 (Solid B2)</option>
-                <option value="5.0" selected>5.0 (C1 University)</option>
-                <option value="5.5">5.5 (C1 Competitive)</option>
-                <option value="6.0">6.0 (C2 Mastery)</option>
+              <label for="targetBandSelect" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Goal Band:</label>
+              <select id="targetBandSelect" onchange="window.updateCalculator()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white">
+                <option value="4.0">4.0 (B2)</option>
+                <option value="4.5">4.5 (B2+)</option>
+                <option value="5.0" selected>5.0 (C1)</option>
+                <option value="5.5">5.5 (C1+)</option>
+                <option value="6.0">6.0 (C2)</option>
               </select>
             </div>
-            <button type="button" id="logPracticeScoreBtn" onclick="window.logPracticeScore()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
-              + Log Practice Score to Tracker
+          </div>
+
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm font-semibold">
+                <span class="text-slate-700 dark:text-slate-200">Reading</span>
+                <span id="valReading" class="text-teal-700 dark:text-teal-400 font-bold">5.0</span>
+              </div>
+              <input id="calcReading" type="range" min="1" max="6" step="0.5" value="5.0" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm font-semibold">
+                <span class="text-slate-700 dark:text-slate-200">Listening</span>
+                <span id="valListening" class="text-teal-700 dark:text-teal-400 font-bold">5.0</span>
+              </div>
+              <input id="calcListening" type="range" min="1" max="6" step="0.5" value="5.0" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm font-semibold">
+                <span class="text-slate-700 dark:text-slate-200">Speaking</span>
+                <span id="valSpeaking" class="text-teal-700 dark:text-teal-400 font-bold">4.5</span>
+              </div>
+              <input id="calcSpeaking" type="range" min="1" max="6" step="0.5" value="4.5" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-sm font-semibold">
+                <span class="text-slate-700 dark:text-slate-200">Writing</span>
+                <span id="valWriting" class="text-teal-700 dark:text-teal-400 font-bold">5.0</span>
+              </div>
+              <input id="calcWriting" type="range" min="1" max="6" step="0.5" value="5.0" oninput="window.updateCalculator()" class="w-full accent-teal-600 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="window.logPracticeScore()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+              + Log Practice Score
             </button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="bg-gradient-to-br from-slate-900 via-navy-900 to-teal-900 text-white rounded-2xl p-6 shadow-md space-y-5">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-gradient-to-br from-slate-900 via-navy-900 to-teal-900 text-white rounded-2xl p-6 shadow-md space-y-4">
             <div class="flex items-start justify-between">
               <div>
                 <div class="text-xs font-semibold uppercase tracking-wider text-teal-300">Overall 2026 Band</div>
-                <div class="flex items-baseline gap-3 mt-1">
+                <div class="flex items-baseline gap-2 mt-1">
                   <span id="overallBandDisplay" class="text-5xl font-extrabold tracking-tight">5.0</span>
-                  <span id="rawAvgDisplay" class="text-xs text-slate-300">(Avg: 4.75)</span>
+                  <span id="rawAvgDisplay" class="text-xs text-slate-300 font-medium">(Avg: 4.88)</span>
                 </div>
               </div>
-              <span id="cefrBadgeDisplay" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 text-xs font-bold tracking-wide">
+              <span id="cefrBadgeDisplay" class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-teal-200">
                 CEFR C1 • Advanced
               </span>
             </div>
 
             <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
-              <div class="bg-white/10 rounded-xl p-3">
-                <div class="text-[11px] text-teal-200">Transitional 0–120</div>
-                <div id="classicScoreDisplay" class="text-xl font-bold mt-0.5">~95 / 120</div>
+              <div>
+                <div class="text-[11px] text-slate-300">Transitional 0–120</div>
+                <div id="classicScoreDisplay" class="text-sm font-bold mt-1">~95 – 107 / 120</div>
               </div>
-              <div class="bg-white/10 rounded-xl p-3">
-                <div class="text-[11px] text-teal-200">Target Readiness</div>
-                <div id="targetStatusDisplay" class="text-sm font-bold mt-1 text-emerald-300">Target Met! ✓</div>
+              <div>
+                <div class="text-[11px] text-slate-300">Goal Status</div>
+                <div id="targetStatusDisplay" class="text-sm font-bold mt-1 text-emerald-300">Target 5.0 Met</div>
               </div>
             </div>
-
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Per ETS 2026 scoring rules, the Overall Score is the arithmetic mean of the four section scores, rounded to the nearest half-band.
-            </p>
           </div>
 
-          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex-1 flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Logged Practice Trend</h3>
-              <button type="button" id="clearScoreHistoryBtn" onclick="window.clearScoreHistory()" class="text-xs text-slate-400 hover:text-rose-500 transition cursor-pointer">Clear</button>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Logged Practice History</h3>
+              <button type="button" onclick="window.clearScoreHistory()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 cursor-pointer">Clear</button>
             </div>
-            <div id="scoreHistoryContainer" class="space-y-2.5 max-h-56 overflow-y-auto"></div>
+            <div id="scoreHistoryContainer" class="space-y-2 max-h-56 overflow-y-auto"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOEFL iBT 2026 GENERAL OVERVIEW PAGE -->
+    <section id="tab-homework" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-gradient-to-br from-slate-900 via-navy-900 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-4">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-300">
+          <span>2026 Updated Format</span>
+          <span>&bull;</span>
+          <span>Official Exam Guide</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">What is the TOEFL iBT?</h2>
+        <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+          The TOEFL iBT measures your ability to use and understand academic English in a university environment. Under the updated 2026 format, the exam is shorter, adaptive in Reading and Listening, and takes under 2 hours from start to finish.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+          <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Total Duration</div>
+            <div class="text-xl font-bold mt-1">~1 hr 30m – 2 hrs</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Sections</div>
+            <div class="text-xl font-bold mt-1">4 Core Skills</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Score Scale</div>
+            <div class="text-xl font-bold mt-1">1.0 – 6.0 Band</div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Validity</div>
+            <div class="text-xl font-bold mt-1">2 Years</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Section Breakdown Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">Section 1 &bull; Adaptive</span>
+            <span class="text-xs font-semibold text-slate-500">~25 – 35 mins</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reading</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Tests comprehension of both everyday campus notices and academic excerpts. Stage 2 adapts in difficulty based on your Stage 1 performance.
+          </p>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4">
+            <li><strong>Complete the Words:</strong> Fill in missing endings of academic words.</li>
+            <li><strong>Read in Daily Life:</strong> Short emails, syllabi, and campus announcements.</li>
+            <li><strong>Academic Passage:</strong> Main idea, inference, and vocabulary in context.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Section 2 &bull; Adaptive</span>
+            <span class="text-xs font-semibold text-slate-500">~25 – 35 mins</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Listening</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Evaluates how well you understand spoken English in university classrooms, advising meetings, and campus announcements.
+          </p>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4">
+            <li><strong>Listen and Choose:</strong> Quick comprehension of short spoken statements.</li>
+            <li><strong>Conversations &amp; Announcements:</strong> Everyday campus scenarios.</li>
+            <li><strong>Academic Talk:</strong> Short lecture excerpts with detail &amp; tone questions.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">Section 3</span>
+            <span class="text-xs font-semibold text-slate-500">~8 – 12 mins</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Speaking</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Focuses on real-time spoken fluency, pronunciation, and immediate response skills without long prep countdowns.
+          </p>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4">
+            <li><strong>Listen and Repeat:</strong> Shadow campus sentences accurately.</li>
+            <li><strong>Take an Interview:</strong> Answer 4 rapid-fire questions (45 seconds each, zero prep time).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300">Section 4</span>
+            <span class="text-xs font-semibold text-slate-500">~22 – 25 mins</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Writing</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Assesses practical campus communication and concise academic argumentation under timed conditions.
+          </p>
+          <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-4">
+            <li><strong>Build a Sentence:</strong> Unscramble tiles into grammatical sentences.</li>
+            <li><strong>Write an Email (7 min):</strong> Clear, polite 90–120 word campus email.</li>
+            <li><strong>Academic Discussion (10 min):</strong> Contribute a 110+ word class forum post.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scoring & Quick Tips -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">2026 Band Score &amp; CEFR Reference</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3 font-semibold">Band Score</th>
+                  <th class="py-2 pr-3 font-semibold">CEFR Level</th>
+                  <th class="py-2 pr-3 font-semibold">Transitional 0–120</th>
+                  <th class="py-2 font-semibold">Typical Meaning</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200">
+                <tr><td class="py-2.5 pr-3 font-bold text-teal-700 dark:text-teal-400">6.0</td><td class="py-2.5 pr-3">C2</td><td class="py-2.5 pr-3">118 – 120</td><td class="py-2.5">Mastery / Near-native academic fluency</td></tr>
+                <tr><td class="py-2.5 pr-3 font-bold text-teal-700 dark:text-teal-400">5.0 – 5.5</td><td class="py-2.5 pr-3">C1</td><td class="py-2.5 pr-3">95 – 117</td><td class="py-2.5">Competitive university admission target</td></tr>
+                <tr><td class="py-2.5 pr-3 font-bold text-teal-700 dark:text-teal-400">4.0 – 4.5</td><td class="py-2.5 pr-3">B2</td><td class="py-2.5 pr-3">68 – 94</td><td class="py-2.5">Independent university study readiness</td></tr>
+                <tr><td class="py-2.5 pr-3 font-bold text-teal-700 dark:text-teal-400">3.0 – 3.5</td><td class="py-2.5 pr-3">B1</td><td class="py-2.5 pr-3">38 – 67</td><td class="py-2.5">Intermediate everyday &amp; basic academic use</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Test-Day Strategy Tips</h3>
+          <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-1.5 shrink-0"></span><span><strong>Pace early:</strong> Don&rsquo;t stall on one Reading item—Stage 2 adapts to your overall Stage 1 accuracy.</span></li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-1.5 shrink-0"></span><span><strong>Start speaking immediately:</strong> The Interview task has zero prep time; begin with a clear direct answer.</span></li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-1.5 shrink-0"></span><span><strong>Save 1 minute for Writing checks:</strong> Fix verb tense, punctuation, and missing articles before time ends.</span></li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-1.5 shrink-0"></span><span><strong>Use the Study Hub:</strong> Practice each skill daily using the tabs above and the Band Calculator.</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -864,11 +884,11 @@
   <div id="passcodeModal" class="fixed inset-0 z-50 hidden pointer-events-none bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-xl space-y-4">
       <h3 class="text-base font-bold text-slate-900 dark:text-white">Teacher Mode Verification</h3>
-      <p class="text-xs text-slate-600 dark:text-slate-400">Enter the instructor passcode to unlock assignment uploading and grading (Default: <code class="font-mono font-bold">toefl2026</code>).</p>
-      <input id="passcodeInput" type="password" placeholder="Enter passcode" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700" />
+      <p class="text-xs text-slate-600 dark:text-slate-400">Enter the teacher password to unlock homework uploading, grading, and test screenshots.</p>
+      <input id="passcodeInput" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter') window.verifyPasscodePrompt()" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700" />
       <div class="flex justify-end gap-2">
         <button type="button" id="cancelPasscodeBtn" onclick="window.cancelPasscodePrompt()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 cursor-pointer">Cancel</button>
-        <button type="button" id="verifyPasscodeBtn" onclick="window.verifyPasscodePrompt()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold cursor-pointer">Unlock Teacher View</button>
+        <button type="button" id="verifyPasscodeBtn" onclick="window.verifyPasscodePrompt()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold cursor-pointer">Unlock Teacher Mode</button>
       </div>
     </div>
   </div>
@@ -2418,29 +2438,13 @@
 
     window.verifyPasscodePrompt = () => {
       const val = document.getElementById("passcodeInput").value.trim();
-      if (val === ADMIN_PASSWORD_CODE || val === "toefl2026") {
-        document.getElementById("passcodeModal").classList.add("hidden", "pointer-events-none");
-        state.role = "admin";
-        applyRoleUI();
-        showToast("Admin View Unlocked");
-      } else {
-        showToast("Incorrect admin password");
-      }
-    };
-
-    window.cancelPasscodePrompt = () => {
-      document.getElementById("passcodeModal").classList.add("hidden", "pointer-events-none");
-    };
-
-    window.verifyPasscodePrompt = () => {
-      const val = document.getElementById("passcodeInput").value.trim();
-      if (val === "toefl2026") {
+      if (val === ADMIN_PASSWORD_CODE) {
         document.getElementById("passcodeModal").classList.add("hidden", "pointer-events-none");
         state.role = "teacher";
         applyRoleUI();
-        showToast("Teacher View Unlocked");
+        showToast("Teacher Mode Unlocked");
       } else {
-        showToast("Incorrect passcode (try: toefl2026)");
+        showToast("Incorrect teacher password");
       }
     };
 
