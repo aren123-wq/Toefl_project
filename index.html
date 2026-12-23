@@ -19,7 +19,7 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            navy: { 
+            navy: {
               800: '#132238',
               900: '#0b1526',
               950: '#070d18',
@@ -1635,69 +1635,96 @@
       if (modal) modal.classList.add("hidden", "pointer-events-none");
     }
 
-    function renderDedicatedHomework() {
-      const grid = document.getElementById("dedicatedHomeworkGrid");
+    function renderAssignments() {
+      const grid = document.getElementById("assignmentsGrid");
+      const ratioText = document.getElementById("completionRatioText");
+      const progressBar = document.getElementById("completionProgressBar");
+      const attachSelect = document.getElementById("attachHomeworkSelect");
       if (!grid) return;
-      const isAdmin = state.role === "teacher" || state.role === "admin";
-      const hwItems = state.assignments.filter((a) => a.category === "Homework");
 
-      if (hwItems.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-navy-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-sm text-slate-500">No homework uploaded yet.</div>`;
+      const isTeacher = state.role === "teacher" || state.role === "admin";
+      const totalTasks = state.assignments.length;
+      const doneTasks = state.assignments.filter((a) => state.completedIds.includes(a.id)).length;
+      const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      if (ratioText) ratioText.textContent = `${doneTasks} / ${totalTasks} Tasks`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+
+      if (attachSelect) {
+        const hwOnly = state.assignments.filter((a) => a.category === "Homework");
+        const prevVal = attachSelect.value;
+        attachSelect.innerHTML = `<option value="">Select Homework to Attach...</option>` +
+          hwOnly.map((hw) => `<option value="${hw.id}">${escapeHTML(hw.title)}</option>`).join("");
+        if (prevVal) attachSelect.value = prevVal;
+      }
+
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const filtered = state.assignments.filter((item) => {
+        const matchCat = state.categoryFilter === "All" || item.category === state.categoryFilter;
+        const matchSkill = state.skillFilter === "All" || (item.taskType || "").startsWith(state.skillFilter);
+        const matchSearch = !q ||
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.description || "").toLowerCase().includes(q) ||
+          (item.taskType || "").toLowerCase().includes(q);
+        return matchCat && matchSkill && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-navy-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No classwork or homework matches your filters.</p>
+            ${isTeacher ? `<button type="button" onclick="window.openPostModal()" class="mt-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer">+ Post Classwork / Homework</button>` : ""}
+          </div>
+        `;
         return;
       }
 
-      grid.innerHTML = hwItems.map((hw) => {
-        const subs = hw.submissions || [];
-        const mySub = subs.find((s) => s.studentName.toLowerCase() === state.studentName.trim().toLowerCase());
+      grid.innerHTML = filtered.map((item) => {
+        const isHomework = item.category === "Homework";
+        const isDone = state.completedIds.includes(item.id);
+        const subs = item.submissions || [];
+        const catBadge = isHomework
+          ? "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800"
+          : "bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-900/30 dark:text-sky-300 dark:border-sky-800";
+
         return `
-          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800">
-                ${escapeHTML(hw.taskType)}
-              </span>
-              ${hw.dueDate ? `<span class="text-xs font-semibold text-rose-600 dark:text-rose-400">Due: ${escapeHTML(hw.dueDate)}</span>` : ""}
-            </div>
-
-            <div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHTML(hw.title)}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 whitespace-pre-line">${escapeHTML(hw.description)}</p>
-            </div>
-
-            ${!isAdmin ? `
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Do Homework &amp; Send to Admin</div>
-                <textarea id="hwPageText-${hw.id}" rows="3" placeholder="Write your homework answer here..." class="w-full p-3 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-700">${mySub ? escapeHTML(mySub.text) : ""}</textarea>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Take or Upload Picture of Homework</label>
-                    <input id="hwPagePhoto-${hw.id}" type="file" accept="image/*" capture="environment" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100" />
-                  </div>
-                  <button type="button" onclick="window.submitHomeworkWithPhoto('${hw.id}')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition cursor-pointer shrink-0">
-                    Send to Admin
-                  </button>
+          <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${catBadge}">${escapeHTML(item.category)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200">${escapeHTML(item.taskType)}</span>
                 </div>
-                ${mySub && mySub.photoData ? `
-                  <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-                    <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Attached Homework Photo:</div>
-                    <img src="${mySub.photoData}" alt="Homework photo" class="max-h-48 rounded-lg object-contain" />
-                  </div>
-                ` : ""}
-                ${mySub && mySub.bandScore ? `
-                  <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs">
-                    <span class="font-bold text-teal-800 dark:text-teal-300">Admin Grade: Band ${escapeHTML(mySub.bandScore)} / 6.0</span>
-                    ${mySub.feedback ? ` — <span class="text-slate-700 dark:text-slate-200">${escapeHTML(mySub.feedback)}</span>` : ""}
-                  </div>
-                ` : ""}
+                ${item.dueDate ? `<span class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">Due: ${escapeHTML(item.dueDate)}</span>` : `<span class="text-[11px] text-slate-400">${escapeHTML(item.targetBand || "")}</span>`}
               </div>
-            ` : `
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500">Student Submissions: ${subs.length}</span>
-                <button type="button" onclick="window.openSubmissionsDrawer('${hw.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer">
-                  Review &amp; Grade (${subs.length})
-                </button>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${escapeHTML(item.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 whitespace-pre-line leading-relaxed">${escapeHTML(item.description)}</p>
               </div>
-            `}
-          </div>
+
+              ${(item.resourceUrl || item.attachmentData) ? `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${item.resourceUrl ? `<a href="${escapeHTML(item.resourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:underline">Open Resource Link &rarr;</a>` : ""}
+                  ${item.attachmentData ? `<a href="${item.attachmentData}" download="${escapeHTML(item.attachmentName || "attachment")}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Download ${escapeHTML(item.attachmentName || "File")}</a>` : ""}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="window.toggleCompleteTask('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isDone ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800" : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-navy-800 dark:text-slate-200"}">
+                ${isDone ? "Completed" : "Mark Complete"}
+              </button>
+
+              ${isTeacher ? `
+                <div class="flex items-center gap-2">
+                  ${isHomework ? `<button type="button" onclick="window.openSubmissionsDrawer('${item.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold cursor-pointer">Submissions (${subs.length})</button>` : ""}
+                  <button type="button" onclick="window.editAssignment('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">Edit</button>
+                  <button type="button" onclick="window.deleteAssignmentConfirm('${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
         `;
       }).join("");
     }
@@ -3114,6 +3141,7 @@
     }
 
     function renderAll() {
+      renderAssignments();
       renderDedicatedHomework();
       renderTestBank();
       renderStudyHub();
