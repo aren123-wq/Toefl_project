@@ -2984,30 +2984,74 @@
 
     window.startMicRecording = async () => {
       const errEl = document.getElementById("micErrorNote");
-      errEl.classList.add("hidden");
+      const audioEl = document.getElementById("audioPlayback");
+      if (errEl) errEl.classList.add("hidden");
+
       try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Microphone recording is not supported in this browser.");
+        }
+
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         state.recordedChunks = [];
-        state.mediaRecorder = new MediaRecorder(stream);
+
+        // Pick a MIME type supported by the current browser (Safari prefers audio/mp4)
+        let options = {};
+        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported) {
+          if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+            options = { mimeType: "audio/webm;codecs=opus" };
+          } else if (MediaRecorder.isTypeSupported("audio/webm")) {
+            options = { mimeType: "audio/webm" };
+          } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+            options = { mimeType: "audio/mp4" };
+          }
+        }
+
+        state.mediaRecorder = new MediaRecorder(stream, options);
         state.mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0) state.recordedChunks.push(e.data);
+          if (e.data && e.data.size > 0) {
+            state.recordedChunks.push(e.data);
+          }
         };
+
         state.mediaRecorder.onstop = () => {
-          const blob = new Blob(state.recordedChunks, { type: "audio/webm" });
-          const audioEl = document.getElementById("audioPlayback");
-          audioEl.src = URL.createObjectURL(blob);
-          audioEl.classList.remove("hidden");
+          const mimeType = state.mediaRecorder.mimeType || (state.recordedChunks[0] && state.recordedChunks[0].type) || "audio/webm";
+          const blob = new Blob(state.recordedChunks, { type: mimeType });
+
+          if (audioEl) {
+            if (audioEl.dataset.objectUrl) {
+              URL.revokeObjectURL(audioEl.dataset.objectUrl);
+            }
+            const url = URL.createObjectURL(blob);
+            audioEl.dataset.objectUrl = url;
+            audioEl.src = url;
+            audioEl.classList.remove("hidden");
+            audioEl.load();
+          }
+
           stream.getTracks().forEach((t) => t.stop());
+          if (state.recordedChunks.length === 0) {
+            if (errEl) {
+              errEl.textContent = "No audio data was captured. Please check your microphone input and try again.";
+              errEl.classList.remove("hidden");
+            }
+          }
         };
-        state.mediaRecorder.start();
+
+        // Pass timeslice (250ms) so chunks are flushed reliably even on short recordings
+        state.mediaRecorder.start(250);
         document.getElementById("micStatusBadge").textContent = "Recording Active";
         document.getElementById("recordAudioBtn").disabled = true;
         document.getElementById("stopAudioBtn").disabled = false;
       } catch (err) {
-      const masteredBtn = document.getElementById("markMasteredBtn");
-      const isMastered = state.masteredWords.includes(card.id);
-      masteredBtn.textContent = isMastered ? "Mastered" : "Mark Mastered";
-    }
+        if (errEl) {
+          errEl.textContent = err && err.message ? err.message : "Could not access microphone. Please allow mic permissions.";
+          errEl.classList.remove("hidden");
+        }
+        document.getElementById("micStatusBadge").textContent = "Mic Error";
+        document.getElementById("recordAudioBtn").disabled = false;
+        document.getElementById("stopAudioBtn").disabled = true;
+      }
     };
 
     window.stopMicRecording = () => {
